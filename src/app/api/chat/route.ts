@@ -34,7 +34,7 @@ Candidate Context:
 Summary: ${PERSONAL_INFO.summary}
 Work Experiences: ${WORK_EXPERIENCES.map((e) => `${e.role} at ${e.company} (${e.period})`).join(", ")}
 Projects:
-${PROJECTS.map((p) => `- ${p.title} (${p.subtitle}): ${p.description}. Tech Stack: ${p.techStack.join(", ")}. Highlights: ${p.architectureHighlights.join("; ")}`).join("\n")}
+${PROJECTS.map((p) => `- ${p.title} (${p.subtitle}): ${p.description}. Tech Stack: ${p.techStack.join(", ")}. Highlights: ${p.technicalDetails.join("; ")}`).join("\n")}
 Skills: ${SKILL_CATEGORIES.map((c) => `${c.title}: ${c.skills.map((s) => s.name).join(", ")}`).join("; ")}
 `;
 

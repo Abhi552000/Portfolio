@@ -1,78 +1,92 @@
 import React from "react";
-import { TypewriterText } from "@/components/Animation/AnimatedText";
+import { ArrowRight, FileText, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/Icons/SocialIcons";
+import { PERSONAL_INFO } from "@/data/portfolioData";
 
 interface HeroSectionProps {
-  onOpenAI?: () => void;
   onOpenResume?: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = () => {
-  const rotatingRoles = [
-    "Software Developer",
-    "ReactJS & Next.js Architecture",
-    "Micro-Frontend Systems (Webpack 5)",
-    "Nx & Turborepo Monorepos",
-    "Node.js & REST API Integrations",
-  ];
-
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[calc(100vh-80px)] pt-28 pb-16 px-4 sm:px-8 flex flex-col justify-center items-center text-center overflow-hidden scroll-mt-20"
+      className="pt-36 pb-28 sm:pt-44 sm:pb-36 px-4 sm:px-8 w-full scroll-mt-20 border-b border-slate-300/80 bg-gradient-to-b from-[#dce5f0] via-[#e7edf4] to-[#e7edf4]"
     >
-      {/* Background Ambient Lighting Orbs — Subtle, Zero-cost CSS Radial Gradients */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(6, 182, 212, 0.03) 45%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute bottom-10 right-10 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0.03) 45%, transparent 70%)",
-        }}
-      />
-
-      {/* Main Center Container */}
-      <div className="max-w-4xl mx-auto w-full flex flex-col items-center space-y-6 sm:space-y-8 my-auto py-4 z-10">
-
-        {/* Status Pill */}
-        <div className="hero-fade-in" style={{ animationDelay: "0s" }}>
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-300 shadow-xl shadow-cyan-950/40">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span>Available for Full-Time &amp; Senior Engineering Roles</span>
-          </div>
+      <div className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-8 hero-fade-in">
+        {/* Quiet availability line */}
+        <div className="inline-flex items-center gap-2 text-xs font-mono text-slate-700 bg-[#f4f7fb] border border-slate-300 px-3.5 py-1.5 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-teal-600 shrink-0" />
+          <span>{PERSONAL_INFO.location} · Open to software developer roles</span>
         </div>
 
-        {/* Candidate Name */}
-        <div className="space-y-2 sm:space-y-3 w-full px-2 max-w-full overflow-hidden hero-fade-in" style={{ animationDelay: "0s" }}>
-          <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight py-1 flex flex-nowrap justify-center items-center gap-x-2 sm:gap-x-3 whitespace-nowrap overflow-visible">
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent text-glow-cyan inline-block hover:scale-[1.02] transition-transform duration-300">
-              Abhishek Kumar
-            </span>
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent text-glow-purple inline-block hover:scale-[1.02] transition-transform duration-300">
-              Singh
-            </span>
+        {/* Name & role */}
+        <div className="space-y-3">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08]">
+            {PERSONAL_INFO.name}
           </h1>
-
-          <div className="text-base xs:text-lg sm:text-2xl font-semibold text-gray-300 flex items-center justify-center pt-1 min-h-[40px]">
-            <TypewriterText words={rotatingRoles} />
-          </div>
+          <p className="text-base sm:text-xl font-medium text-[#0f766e]">
+            {PERSONAL_INFO.title} · {PERSONAL_INFO.subheading}
+          </p>
         </div>
 
-        {/* Intro Description — Conversational, Credible, and Human */}
-        <p
-          className="text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl leading-relaxed font-normal px-2 sm:px-4 hero-fade-in"
-          style={{ animationDelay: "0.2s" }}
-        >
-          Hi, I&apos;m Abhishek — a Software Developer with <span className="text-cyan-400 font-semibold">4+ years of experience</span> crafting scalable web applications. I specialize in <span className="text-white font-medium">React</span>, <span className="text-white font-medium">Next.js 14</span>, <span className="text-white font-medium">Node.js</span>, and architecting modular frontend ecosystems with <span className="text-white font-medium">Micro-Frontends</span> and <span className="text-white font-medium">Nx Monorepos</span>. I care deeply about clean code, intuitive UX, and developer velocity.
+        {/* Intro */}
+        <p className="text-base sm:text-lg text-slate-700 max-w-2xl leading-relaxed pt-2 pb-2">
+          {PERSONAL_INFO.summary}
         </p>
+
+        {/* Actions */}
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-[#f4f7fb] text-sm font-medium transition-colors"
+          >
+            <span>View Projects</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+
+          {onOpenResume && (
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#f4f7fb] hover:bg-slate-200/70 text-slate-800 border border-slate-300 text-sm font-medium transition-colors cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-[#1e3a5f]" />
+              <span>Resume</span>
+            </button>
+          )}
+        </div>
+
+        {/* Social links */}
+        <div className="pt-1 flex flex-wrap items-center justify-center gap-2 text-sm text-slate-700">
+          <a
+            href={PERSONAL_INFO.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-[#f4f7fb] transition-colors"
+          >
+            <GithubIcon className="w-4 h-4" />
+            <span>GitHub</span>
+          </a>
+          <span className="text-slate-400">·</span>
+          <a
+            href={PERSONAL_INFO.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-[#f4f7fb] transition-colors"
+          >
+            <LinkedinIcon className="w-4 h-4" />
+            <span>LinkedIn</span>
+          </a>
+          <span className="text-slate-400">·</span>
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-[#f4f7fb] transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Email</span>
+          </a>
+        </div>
       </div>
     </section>
   );
