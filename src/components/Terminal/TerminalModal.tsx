@@ -115,7 +115,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
               <div key={exp.id} className="border-l-2 border-cyan-500/50 pl-3 space-y-0.5">
                 <p className="text-cyan-300 font-bold">{exp.role} @ {exp.company} ({exp.period})</p>
                 <p className="text-gray-400">{exp.summary}</p>
-                <p className="text-emerald-400">Outcome: {exp.impactMetric}</p>
+                <p className="text-emerald-400">Highlight: {exp.highlight}</p>
               </div>
             ))}
           </div>

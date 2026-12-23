@@ -1,18 +1,19 @@
 export interface Project {
   id: string;
   title: string;
-  category: 'mfe' | 'enterprise' | 'realtime' | 'personal';
+  category: "product" | "personal";
+  domain: string;
   subtitle: string;
   description: string;
   longDescription: string;
   role: string;
-  impactMetrics: string[];
+  highlights: string[];
   techStack: string[];
-  architectureHighlights: string[];
+  technicalDetails: string[];
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
-  imageBg: string; // Gradient style for thumbnail
+  badgeTone: string;
 }
 
 export interface Experience {
@@ -25,7 +26,7 @@ export interface Experience {
   summary: string;
   achievements: string[];
   skills: string[];
-  impactMetric: string;
+  highlight: string;
 }
 
 export interface SkillItem {
@@ -40,27 +41,41 @@ export interface SkillCategory {
 
 export const PERSONAL_INFO = {
   name: "Abhishek Kumar Singh",
-  title: "Software Developer | ReactJS, NextJS, Node.js & Web Systems",
-  subheading: "4+ Years Experience | ReactJS, NextJS 14+, Node.js & Micro-Frontend Systems",
+  title: "Software Developer",
+  subheading: "ReactJS · NextJS · TypeScript · Node.js",
   location: "Kolkata, India",
   email: "abhisheksingh552000@gmail.com",
   linkedin: "https://linkedin.com/in/abhishek-kumar-singh-a0a306169",
   github: "https://github.com/Abhi552000",
-  resumePdf: "/Abhishek-Kumar-Singh-Resume.pdf",
-  resumeDocx: "/Abhishek-Kumar-Singh-Resume.docx",
-  summary: "Hi, I'm Abhishek — a Software Developer with 4+ years of experience building modern web applications. I specialize in React, Next.js 14, Node.js, and TypeScript, with a dedicated focus on building clean Micro-Frontend systems (Webpack 5 Module Federation), unified Monorepos (Nx & Turborepo), and scalable REST API integrations.",
+  resumePdf: "/Abhishek_Kumar_Singh_Resume.pdf",
+  resumeDocx: "/Abhishek_Kumar_Singh_Resume.docx",
+  summary:
+    "I'm a software developer with 4+ years of experience building web applications with React, Next.js, TypeScript, and Node.js with MongoDB. Much of my recent work involves micro-frontends, monorepo setups, and REST and GraphQL APIs across cloud security, fintech, healthcare, and EdTech products.",
   stats: [
-    { label: "Years Professional Experience", value: "4+", accent: "from-cyan-400 to-blue-500" },
-    { label: "Code Duplication Eliminated", value: "40%", accent: "from-emerald-400 to-teal-400" },
-    { label: "Sub-2.0s Core Web Vitals (LCP)", value: "<2.0s", accent: "from-purple-400 to-indigo-400" },
-    { label: "Feature Delivery Accelerated", value: "30%", accent: "from-amber-400 to-orange-400" },
+    {
+      label: "Years of experience building React, Next.js & Node.js apps",
+      value: "4+",
+    },
+    {
+      label: "Faster UI delivery via a shared React component library",
+      value: "~30%",
+    },
+    {
+      label: "Industry products shipped across fintech, security & health",
+      value: "5",
+    },
+    {
+      label: "B.Tech ECE (MCKV Institute of Engineering, 2022)",
+      value: "8.3 CGPA",
+    },
   ],
   education: {
-    degree: "B.Tech in Electronics & Communication Engineering",
+    degree: "B.Tech, Electronics & Communication Engineering",
     institution: "MCKV Institute of Engineering, Kolkata",
     period: "2018 – 2022",
-    cgpa: "8.3 / 10",
-  }
+    cgpa: "8.3",
+    coursework: "Object-Oriented Programming (C++), Data Structures & Algorithms",
+  },
 };
 
 export const WORK_EXPERIENCES: Experience[] = [
@@ -71,30 +86,47 @@ export const WORK_EXPERIENCES: Experience[] = [
     period: "Oct 2025 – Present",
     location: "Kolkata, India",
     isCurrent: true,
-    summary: "Driving web development and architecture using Next.js 14 App Router, Nx Monorepo, and Turborepo across core product applications.",
+    summary:
+      "Leading frontend work in Next.js 14 and maintaining a shared Nx and Turborepo workspace across product apps.",
     achievements: [
-      "Architected an Nx Monorepo unifying shared component libraries, utility hooks, and ESLint/Prettier configs across multiple applications, reducing code duplication by ~40%.",
-      "Configured Turborepo with pnpm workspaces to streamline builds across apps, accelerating pipelines through smart remote caching.",
-      "Driving web development initiatives in Next.js 14 (App Router) with Tailwind CSS, achieving sub-2s Largest Contentful Paint (LCP) performance.",
-      "Established Git branching strategies, PR templates, and collaborative code review standards adopted team-wide."
+      "Work on an Nx monorepo that shares reusable component libraries, utility hooks, and ESLint/Prettier configs across multiple apps.",
+      "Use Turborepo and pnpm workspaces to run tasks across apps, relying on build caching to keep local and CI runs fast.",
+      "Lead frontend work in Next.js 14 (App Router) with TypeScript, Tailwind CSS, and Zustand, and set the team's Git branching strategy, PR templates, and code review standards.",
+      "Run static code analysis with SonarQube to catch bugs, code smells, and maintainability issues before release.",
     ],
-    skills: ["Next.js 14", "Nx Monorepo", "Turborepo", "Tailwind CSS", "TypeScript", "pnpm Workspaces"],
-    impactMetric: "-40% Code Duplication & Sub-2s LCP"
+    skills: [
+      "Next.js 14",
+      "TypeScript",
+      "Zustand",
+      "Tailwind CSS",
+      "Nx",
+      "Turborepo",
+      "pnpm",
+      "SonarQube",
+    ],
+    highlight: "Next.js 14 lead · Nx & Turborepo · SonarQube",
   },
   {
     id: "exp-2",
-    role: "Software Developer",
+    role: "Frontend Developer",
     company: "NextZen Minds",
     period: "Jun 2024 – Oct 2025",
     location: "Kolkata, India",
-    summary: "Pioneered micro-frontend module federation architecture and built reusable React design component libraries & API integrations.",
+    summary:
+      "Built a Webpack 5 Module Federation micro-frontend setup and a shared React component library.",
     achievements: [
-      "Built a Micro-Frontend system using Webpack 5 Module Federation, enabling independent deployment of product modules with zero inter-team dependencies.",
-      "Engineered a reusable React component library shared across 3 product modules, cutting feature development time by ~30%.",
-      "Integrated complex REST APIs with React Query for client-side caching, background refetching, and fluid UI updates."
+      "Worked on a micro-frontend setup with Webpack 5 Module Federation, allowing each team to deploy its product modules independently.",
+      "Built a reusable React component library shared across 3 product modules, cutting UI development time by around 30%.",
+      "Integrated REST and GraphQL APIs with React Query for client-side caching.",
     ],
-    skills: ["Webpack 5 Module Federation", "ReactJS", "React Query", "Micro-Frontends", "Design Systems"],
-    impactMetric: "-30% Development Time per Module"
+    skills: [
+      "ReactJS",
+      "Webpack 5 Module Federation",
+      "React Query",
+      "REST & GraphQL",
+      "TypeScript",
+    ],
+    highlight: "Cut UI build time by ~30% across 3 modules",
   },
   {
     id: "exp-3",
@@ -102,14 +134,15 @@ export const WORK_EXPERIENCES: Experience[] = [
     company: "CBNITS",
     period: "Aug 2023 – May 2024",
     location: "Kolkata, India",
-    summary: "Engineered real-time analytics visualizers and led hospital management module delivery in client-facing Agile teams.",
+    summary:
+      "Built live analytics dashboards, worked directly with clients, and mentored junior developers.",
     achievements: [
-      "Built data-rich analytics dashboards using Highcharts and Redux Toolkit for real-time data monitoring.",
-      "Guided junior engineers on component architecture, state management patterns, and code quality standards.",
-      "Worked directly with enterprise clients to gather requirements and delivered the core hospital management module on schedule."
+      "Built analytics dashboards with Highcharts and Redux Toolkit for real-time data monitoring.",
+      "Mentored junior developers on component structure and code quality.",
+      "Gathered requirements directly from clients and delivered the hospital management module on time.",
     ],
-    skills: ["Highcharts", "Redux Toolkit", "ReactJS", "Mentorship", "Client Operations"],
-    impactMetric: "On-Time Delivery of Hospital Module"
+    skills: ["ReactJS", "Redux Toolkit", "Highcharts", "Mentoring", "Client Delivery"],
+    highlight: "On-time delivery of hospital management module",
   },
   {
     id: "exp-4",
@@ -117,145 +150,180 @@ export const WORK_EXPERIENCES: Experience[] = [
     company: "CBNITS",
     period: "Jul 2022 – Jul 2023",
     location: "Kolkata, India",
-    summary: "Developed real-time communication tools, backend services, and robotic process automation workflows.",
+    summary:
+      "Built real-time chat features, worked on frontend sprint modules, and automated internal workflows.",
     achievements: [
-      "Developed a real-time messaging feature using Socket.IO integrated with Node.js backend services and MongoDB.",
-      "Contributed to multiple web modules across Agile sprint teams.",
-      "Automated business workflows using SAP iRPA (Intelligent Robotic Process Automation)."
+      "Built a real-time messaging feature with Socket.IO and Node.js backend services.",
+      "Worked on frontend modules in Agile teams and automated business workflows with SAP iRPA (Intelligent Robotic Process Automation).",
     ],
-    skills: ["Socket.IO", "Node.js", "Express.js", "MongoDB", "ReactJS", "Agile Workflows"],
-    impactMetric: "Real-time Socket Engine & Workflow Automation"
-  }
+    skills: ["Socket.IO", "Node.js", "Express.js", "MongoDB", "ReactJS", "SAP iRPA"],
+    highlight: "Socket.IO messaging & SAP iRPA automation",
+  },
 ];
 
 export const PROJECTS: Project[] = [
-  // Professional Enterprise & MFE
   {
     id: "moneymax",
     title: "MoneyMax",
-    category: "enterprise",
-    subtitle: "Pawnbroking & Retail Finance Platform (Singapore & Malaysia)",
-    description: "Enterprise pawn-broking & retail platform featuring dual-scope RBAC role-based authentication, IoT peripheral middleware (scales, MyKad, biometrics), MAS & Bank Negara compliance, and multi-tenant financial governance.",
-    longDescription: "MoneyMax Retail Frontend is an enterprise pawnbroking, retail operations, and administrative platform for Singapore (S$) and Malaysia (RM). Engineered with enterprise Role-Based Access Control (RBAC) and role-based login authentication to separate branch counter tellers from HQ governance, compliance, and auction management. Integrates USB/serial IoT hardware via WebSocket daemon (digital precision scales, MyKad card readers, fingerprint biometrics, RFID tag scanners), multi-tenant country domain detection, dual-scope permission matrices (HO vs Branch), Datadog RUM monitoring, digital signature captures, and automated electronic invoicing.",
+    category: "product",
+    domain: "Fintech · Retail",
+    subtitle: "Pawnbroking & Retail Platform (Singapore & Malaysia)",
+    description:
+      "Platform for a Singapore-based pawnbroking company where customers pledge gold, silver, and valuables for loans, connected directly to store weighing scales and barcode scanners.",
+    longDescription:
+      "MoneyMax is a pawnbroking and retail operations platform built for branches in Singapore (S$) and Malaysia (RM). Every pledge carries a unique number and barcode, and the web app connects over WebSockets to counter hardware—digital weighing scales, barcode scanners, MyKad card readers, and fingerprint scanners—to record item weights and look up pledges. It also separates branch counter operations from HQ compliance and auction workflows using role-based access control.",
     role: "Software Developer",
-    impactMetrics: [
-      "RBAC Role-Based Access Control & Auth",
-      "IoT Scale, MyKad & Biometric Middleware",
-      "Singapore S$ & Malaysia RM Multi-Tenant",
-      "MAS & Bank Negara AML/CFT Compliance"
+    highlights: [
+      "Weighing scale & barcode scanner hardware bridge",
+      "Branch vs. HQ role-based access control",
+      "Singapore (S$) & Malaysia (RM) multi-tenant support",
+      "MAS & Bank Negara compliance checks",
     ],
     techStack: [
-      "React 18.3",
-      "TypeScript 5.8",
-      "Webpack 5",
-      "Ant Design 5.26",
-      "TailwindCSS 3.3",
-      "Zustand 5",
-      "React Router 6.30",
-      "Datadog RUM",
-      "WebSockets IoT"
+      "ReactJS",
+      "NextJS",
+      "TypeScript",
+      "Zustand",
+      "Ant Design",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "WebSockets",
     ],
-    architectureHighlights: [
-      "Granular RBAC role-based authentication separating branch operations and executive compliance governance",
-      "IoT device middleware (useDeviceStore) connecting WebSockets to USB precision scales, MyKad identity card readers, & fingerprint biometrics",
-      "Dual-scope permission matrix (accessControlHO vs accessControlRetail) with ROUTE_ACCESS_MAP route guards and dynamic menu filtering",
-      "Regulatory CDD/ECDD compliance modules meeting MAS (Singapore) & Bank Negara Malaysia AML/CFT governance standards",
-      "Hybrid kiosk & WebView container bridge integration (useHandleReactNativeMessage) for React Native mobile deployment"
-    ],
-    featured: true,
-    imageBg: "from-amber-950 via-yellow-900 to-slate-950",
-    liveUrl: "https://moneymax.com.sg/"
-  },
-  {
-    id: "ezhealth",
-    title: "eZHealth",
-    category: "enterprise",
-    subtitle: "Teleconsultation & Healthcare Platform",
-    description: "Healthcare platform for online doctor appointments, teleconsultation, and COVID-19 wellness package bookings with Next.js SSR.",
-    longDescription: "Provides patients with seamless access to medical consultation booking, medical records, and digital payment receipts with high search engine visibility.",
-    role: "Software Developer",
-    impactMetrics: ["Next.js SSR for 95+ Lighthouse SEO score", "HIPAA-compliant UI workflows", "Stripe payment integration"],
-    techStack: ["ReactJS", "NextJS", "Material UI", "Stripe", "SSR Engine"],
-    architectureHighlights: [
-      "Server-side rendering (SSR) for dynamic doctor directory SEO",
-      "Responsive appointment calendar scheduler component",
-      "Secure end-to-end appointment payment flow"
+    technicalDetails: [
+      "Connects to USB/serial weighing scales, barcode scanners, MyKad IC readers, and biometric devices through a local WebSocket daemon.",
+      "Dual-scope permission matrix separating branch counter staff from HQ compliance, auditing, and auction controls.",
+      "Supports Singapore (MAS) and Malaysia (Bank Negara) customer due-diligence workflows and electronic receipts.",
+      "Includes Datadog RUM monitoring and a React Native WebView bridge for tablet/kiosk counter setups.",
     ],
     featured: true,
-    imageBg: "from-teal-950 via-emerald-900 to-slate-950",
-    liveUrl: "https://www.ezhealthtrack.com/"
+    badgeTone: "bg-amber-50 text-amber-800 border-amber-200",
+    liveUrl: "https://moneymax.com.sg/",
   },
   {
     id: "swift-security",
     title: "Swift Security",
-    category: "mfe",
-    subtitle: "Cloud Security SaaS Platform (Now Acquired by Concentric AI)",
-    description: "Multi-tenant cloud security SaaS platform with independent micro-frontend policy engine modules and role-based governance. (Now acquired by Concentric AI — https://concentric.ai/).",
-    longDescription: "Swift Security provides enterprise teams with unified cloud protection policy governance (now acquired by Concentric AI — https://concentric.ai/). Built on Webpack 5 Module Federation, individual security modules can be dynamically updated and deployed without full application rebuilds.",
+    category: "product",
+    domain: "Cloud Security",
+    subtitle: "Multi-Tenant Cloud Security SaaS (Acquired by Concentric AI)",
+    description:
+      "Real-time protection policy modules (time-based and cloud-app-based) and an RBAC UI for a multi-tenant cloud security SaaS, shipped as an independently versioned micro-frontend.",
+    longDescription:
+      "Swift Security is a multi-tenant cloud security platform (later acquired by Concentric AI). I built the real-time protection policy modules—covering both time-based and cloud-app-based rules—along with the role-based access control UI. The policy module ships as its own versioned micro-frontend via Webpack 5 Module Federation so teams can push updates without rebuilding the host app.",
     role: "Software Developer",
-    impactMetrics: ["Zero-downtime micro-frontend updates", "Granular RBAC access governance", "Multi-tenant isolation UI"],
-    techStack: ["ReactJS", "Redux Toolkit", "Ant Design", "Webpack 5 Module Federation", "TypeScript"],
-    architectureHighlights: [
-      "Dynamic remote module loading at runtime via Module Federation Container",
-      "Shared Redux global auth slice with isolated state per module",
-      "Role-based UI access control (RBAC) directive components"
+    highlights: [
+      "Time-based & cloud-app protection policies",
+      "Independently versioned micro-frontend module",
+      "Multi-tenant RBAC access controls",
+    ],
+    techStack: [
+      "ReactJS",
+      "TypeScript",
+      "Redux Toolkit",
+      "Ant Design",
+      "Webpack 5 Module Federation",
+    ],
+    technicalDetails: [
+      "Loads the policy module dynamically at runtime through Webpack 5 Module Federation.",
+      "Shares global auth state through Redux while keeping module-level state isolated.",
+      "Role-based UI guards controlling policy creation, tenant rules, and audit views.",
     ],
     featured: true,
-    imageBg: "from-cyan-900 via-blue-950 to-slate-900",
-    liveUrl: "https://concentric.ai/"
+    badgeTone: "bg-blue-50 text-blue-800 border-blue-200",
+    liveUrl: "https://concentric.ai/",
+  },
+  {
+    id: "ezhealth",
+    title: "eZHealth",
+    category: "product",
+    domain: "Healthcare",
+    subtitle: "Teleconsultation & Healthcare Platform",
+    description:
+      "Teleconsultation, COVID-19 testing/vaccination, and mental wellness modules built with Next.js server-side rendering for better SEO and faster page loads.",
+    longDescription:
+      "eZHealth lets patients book online doctor consultations, COVID-19 testing and vaccination slots, and mental wellness sessions. Using Next.js server-side rendering (SSR) improved search indexing for public doctor profiles and cut initial page load times, paired with Stripe checkout for booking payments.",
+    role: "Software Developer",
+    highlights: [
+      "Next.js SSR for SEO & faster initial loads",
+      "Teleconsultation & wellness booking flows",
+      "Stripe payment integration",
+    ],
+    techStack: ["ReactJS", "NextJS", "Material UI", "Stripe", "SSR"],
+    technicalDetails: [
+      "Server-rendered doctor directories and service pages for search visibility.",
+      "Appointment slot picker and booking flows for teleconsultation and vaccination drives.",
+      "End-to-end Stripe checkout and digital receipt generation.",
+    ],
+    featured: true,
+    badgeTone: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    liveUrl: "https://www.ezhealthtrack.com/",
   },
   {
     id: "bidscout",
     title: "Bidscout",
-    category: "enterprise",
+    category: "product",
+    domain: "Procurement",
     subtitle: "Procurement & Vendor Management Platform",
-    description: "Enterprise procurement tool with certificate management, vendor registration workflows, and third-party buyer sync.",
-    longDescription: "Streamlines vendor onboarding, compliance certificate validation, and buyer contact synchronization for enterprise procurement teams.",
+    description:
+      "Certificate Management and Vendor Registration modules with role-based access, plus third-party API integrations to sync buyer contacts.",
+    longDescription:
+      "Bidscout helps procurement teams onboard suppliers, track compliance certificates, and keep buyer contact lists in sync across external tools. I built the multi-step vendor registration and certificate management screens with role-based permissions and third-party API syncing.",
     role: "Software Developer",
-    impactMetrics: ["Automated compliance checks", "Third-party buyer API syncing", "Role-based document viewer"],
+    highlights: [
+      "Certificate management & validation",
+      "Multi-step vendor registration",
+      "Third-party buyer contact sync",
+    ],
     techStack: ["ReactJS", "Ant Design", "REST APIs", "Formik", "TypeScript"],
-    architectureHighlights: [
-      "Modular multi-step dynamic registration form builder",
-      "Automated document validation and upload progress handlers",
-      "Optimized data grid filtering for 10,000+ vendor directory records"
+    technicalDetails: [
+      "Multi-step vendor onboarding form with field-level validation and file uploads.",
+      "Role-based views restricting certificate approval and vendor status updates.",
+      "Filterable tables handling large supplier directories smoothly.",
     ],
     featured: false,
-    imageBg: "from-indigo-950 via-slate-900 to-cyan-950"
+    badgeTone: "bg-slate-200 text-slate-700 border-slate-300",
   },
   {
     id: "connectbud",
     title: "ConnectBud",
-    category: "realtime",
-    subtitle: "EdTech Gamified Interactive Learning Platform",
-    description: "Real-time interactive virtual classroom platform with live whiteboards, instant chat, and integrated Stripe subscriptions.",
-    longDescription: "ConnectBud enables tutors and students to interact in dynamic virtual classrooms with low-latency event broadcasting and automated billing.",
+    category: "product",
+    domain: "EdTech",
+    subtitle: "Interactive Online Learning Platform",
+    description:
+      "Real-time interactive classroom sessions with Socket.IO, a modular React component setup, Material UI, and Stripe subscriptions.",
+    longDescription:
+      "ConnectBud connects students and tutors in live online classrooms. I built the real-time classroom session features using Socket.IO—handling live chat, session events, and shared classroom updates—alongside modular React UI components and Stripe billing.",
     role: "Software Developer",
-    impactMetrics: ["Sub-100ms real-time event latency", "Stripe Checkout integration", "Responsive mobile-first classroom UI"],
-    techStack: ["ReactJS", "Material UI", "Socket.IO", "Stripe API", "Node.js"],
-    architectureHighlights: [
-      "Bi-directional WebSocket event channels for classroom whiteboard sync",
-      "Modular UI components designed for rapid feature releases",
-      "Stripe payment gateway integration with webhooks for plan upgrades"
+    highlights: [
+      "Live Socket.IO classroom sessions",
+      "Modular React component structure",
+      "Stripe subscription checkout",
+    ],
+    techStack: ["ReactJS", "Material UI", "Socket.IO", "Stripe", "Node.js"],
+    technicalDetails: [
+      "Two-way Socket.IO channels keeping classroom state and chat in sync during sessions.",
+      "Reusable Material UI classroom components structured for quick iteration.",
+      "Stripe Checkout and webhook handling for student plans.",
     ],
     featured: false,
-    imageBg: "from-purple-950 via-violet-900 to-slate-950",
-    liveUrl: "https://www.connectbud.com/"
+    badgeTone: "bg-violet-50 text-violet-800 border-violet-200",
+    liveUrl: "https://www.connectbud.com/",
   },
-
-  // Personal Projects (Explicitly requested by user)
   {
     id: "sriscart",
     title: "Sriscart",
     category: "personal",
-    subtitle: "Real-Time Express Grocery & Delivery Platform",
-    description: "Express grocery delivery web application featuring dynamic store hub radius boundary checks, Leaflet.js live rider tracking, dual-token JWT auth, 81.7% Vite bundle reduction, and Web Audio API spin wheel.",
-    longDescription: "SrisCart is a high-performance express grocery delivery platform. It enforces dynamic store hub radius range checks using Leaflet.js & OpenStreetMap with draggable pin geolocation validation, features a Rider Panel with real-time transit route simulation, database-synced live buyer order tracking (3s polling), dual-token auth (15m access + 7d refresh) with Axios silent rotation interceptors, 81.7% Vite bundle size reduction (682kB to 125kB), Web Audio API synthesized loyalty spin wheel, AI shopping assistant, and Mongoose query indexing.",
-    role: "Creator & Software Developer",
-    impactMetrics: [
-      "Dynamic store hub radius geolocation check",
-      "81.7% JS bundle reduction (125kB)",
-      "Leaflet.js + OSM live rider tracking",
-      "Dual-token JWT auth with Axios refresh"
+    domain: "Personal · E-Commerce",
+    subtitle: "Express Grocery Delivery Web App",
+    description:
+      "Grocery delivery app with Leaflet.js delivery-radius checks, live rider tracking, dual-token JWT auth, and an 81.7% smaller Vite client bundle.",
+    longDescription:
+      "SrisCart is a full-stack grocery delivery app I built to practice geolocation workflows and bundle optimization. It validates delivery addresses against a store hub radius using Leaflet.js and OpenStreetMap, tracks simulated rider movement with database polling, and handles silent JWT token rotation via Axios interceptors.",
+    role: "Creator",
+    highlights: [
+      "81.7% JS bundle reduction (682 kB to 125 kB)",
+      "Leaflet.js & OSM radius boundary check",
+      "Dual-token JWT auth with silent refresh",
     ],
     techStack: [
       "React (TypeScript)",
@@ -263,159 +331,147 @@ export const PROJECTS: Project[] = [
       "Leaflet.js & OSM",
       "Node.js",
       "Express",
-      "MongoDB & Mongoose",
+      "MongoDB",
       "Redux Toolkit",
       "Tailwind CSS",
-      "Web Audio API"
     ],
-    architectureHighlights: [
-      "Leaflet.js store hub radius circle & draggable geolocation pin validation for SLA delivery SLA bounds",
-      "Dual-token auth flow (15m access + 7d refresh) with Axios 401 interceptor silent rotation",
-      "81.7% primary JS bundle size reduction (682kB -> 125kB) with Vite dynamic lazy imports",
-      "Live database-synchronized rider tracking engine with 3s polling & street transit simulation",
-      "Web Audio API synthesized oscillator tones for gamified HTML5 canvas loyalty spin wheel",
-      "AI Shopping Assistant for dynamic catalog search, recommendations & direct cart insertions"
+    technicalDetails: [
+      "Store hub radius circle and draggable pin validation using Leaflet.js and OpenStreetMap.",
+      "Route-level lazy loading in Vite that trimmed the initial JS bundle from 682 kB down to 125 kB.",
+      "15-minute access token + 7-day refresh token flow with an Axios 401 retry interceptor.",
+      "Includes a rider transit view, 3-second order polling, and a Web Audio API spin-wheel reward.",
     ],
     liveUrl: "https://sris-cart.vercel.app/",
     githubUrl: "https://github.com/Abhi552000/sris-cart",
     featured: true,
-    imageBg: "from-emerald-950 via-teal-900 to-slate-950"
+    badgeTone: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
   {
     id: "planmate",
     title: "PlanMate",
     category: "personal",
-    subtitle: "Enterprise Agile Scrum & Project Management Platform",
-    description: "Full-stack Agile Scrum command center with interactive Kanban boards, sprint burndown analytics (Recharts), task dependencies, rich comments with @mentions, and multi-tenant RBAC.",
-    longDescription: "PlanMate is a full-stack Agile Scrum management platform engineered with React 19, TypeScript, and Node.js/Express 5. It serves as a digital command center featuring interactive multi-column Kanban pipelines, sprint backlog planning, epic tracking, burndown analytics charts (Recharts), task dependency linking (blocks, relates to), activity audit history, rich comments with @user mention notifications, and multi-tenant organization role management.",
-    role: "Creator & Software Developer",
-    impactMetrics: [
-      "Interactive Kanban & Sprint Burndown Analytics",
-      "Multi-tenant RBAC Organization Management",
-      "Task Dependencies & Rich @Mention Comments",
-      "React 19 + TypeScript + Node.js REST API"
+    domain: "Personal · Productivity",
+    subtitle: "Agile Scrum & Sprint Management App",
+    description:
+      "Full-stack Scrum board with Kanban columns, sprint burndown charts (Recharts), task dependencies, @mention comments, and organization roles.",
+    longDescription:
+      "PlanMate is a Scrum and issue-tracking app built with React 19, TypeScript, Express 5, and MongoDB. Teams can plan sprints, drag tasks across Kanban columns, link blocking dependencies, review burndown charts, and tag teammates in comments.",
+    role: "Creator",
+    highlights: [
+      "Kanban board & sprint burndown charts",
+      "Task dependencies & @mention comments",
+      "Organization-level RBAC",
     ],
     techStack: [
-      "React 19 (TypeScript)",
+      "React 19",
+      "TypeScript",
       "Vite 6",
-      "Redux Toolkit 2",
-      "Node.js & Express 5",
-      "MongoDB & Mongoose 8",
-      "Recharts 3",
-      "Tailwind CSS 4",
-      "React Router 7"
+      "Redux Toolkit",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Recharts",
     ],
-    architectureHighlights: [
-      "Decoupled React 19 SPA + Node.js Express 5 REST API with centralized service layer pattern",
-      "Multi-column Kanban board with real-time filters by assignee, priority, epic, and search keyword",
-      "Sprint lifecycle management with soft-close state preservation for burndown velocity analytics",
-      "Task lifecycle with estimation worklogs, subtask drills, activity audit logs, and @mention comment triggers",
-      "Multi-tenant organization RBAC hierarchy (system-admin, org-admin, member) with custom status workflows"
+    technicalDetails: [
+      "React 19 SPA backed by an Express 5 REST API and Mongoose models.",
+      "Multi-column Kanban view with filters for assignee, priority, epic, and keyword search.",
+      "Preserves closed sprint snapshots so sprint burndown charts stay accurate.",
+      "Org-level permissions (system-admin, org-admin, member) with custom workflow statuses.",
     ],
     liveUrl: "https://plan-mate-eight.vercel.app/",
     githubUrl: "https://github.com/Abhi552000/PlanMate",
     featured: true,
-    imageBg: "from-indigo-950 via-purple-900 to-slate-950"
+    badgeTone: "bg-blue-50 text-blue-800 border-blue-200",
   },
   {
     id: "chatterbox",
     title: "ChatterBox",
     category: "personal",
-    subtitle: "Full-Stack Real-Time Chat & Messaging Ecosystem",
-    description: "Cross-platform messaging ecosystem with Web (React 19, Vite 6, DaisyUI) and Mobile (React Native, Expo SDK 54, TypeScript), Socket.IO v4.8 real-time engine, 6-digit Email OTP auth, and Zustand state.",
-    longDescription: "ChatterBox is an enterprise-grade cross-platform real-time messaging application engineered for Web (React 19 + Vite 6 + Tailwind CSS + DaisyUI) and Mobile (React Native + Expo Router SDK 54 + TypeScript 5.9). Powered by Node.js, Express 5, MongoDB, and Socket.IO v4.8, it features instant bidirectional message relays, live online presence tracking, typing indicators, read receipts (messageSeen status), 6-digit Email OTP verification via Nodemailer, HTTP-Only JWT cookie sessions, and Zustand global state management.",
-    role: "Creator & Software Developer",
-    impactMetrics: [
-      "Cross-platform Web & Expo SDK 54 Mobile",
-      "Socket.IO real-time presence & read receipts",
-      "6-digit Email OTP + JWT auth security",
-      "React 19 + Vite 6 + Zustand + Node.js"
+    domain: "Personal · Real-Time",
+    subtitle: "Web & Mobile Real-Time Messaging App",
+    description:
+      "Cross-platform chat app for web (React 19, Vite 6) and mobile (React Native, Expo SDK 54) using Socket.IO v4.8, 6-digit email OTP verification, and Zustand.",
+    longDescription:
+      "ChatterBox is a real-time chat app running across web and mobile from a shared Node.js, Express 5, and MongoDB backend. It handles live online status, typing indicators, read receipts, and email OTP verification before issuing HTTP-only JWT sessions.",
+    role: "Creator",
+    highlights: [
+      "Web (React 19) & Mobile (Expo SDK 54)",
+      "Socket.IO presence, typing & read receipts",
+      "6-digit Email OTP + HTTP-only JWT cookies",
     ],
     techStack: [
       "React 19",
       "React Native (Expo SDK 54)",
-      "TypeScript 5.9",
+      "TypeScript",
       "Socket.IO 4.8",
       "Node.js & Express 5",
-      "MongoDB & Mongoose 8",
-      "Zustand 5",
-      "Tailwind CSS & DaisyUI"
+      "MongoDB",
+      "Zustand",
+      "Tailwind CSS",
     ],
-    architectureHighlights: [
-      "Unified Socket.IO v4.8 event relay engine for live presence, typing indicators, read receipts, and last seen pings",
-      "Multi-layer auth security combining bcryptjs password hashing, JWT HTTP-Only cookies, and Nodemailer 6-digit Email OTP validation",
-      "Expo Router SDK 54 universal file-based routing with Zustand state management & AsyncStorage session caching on Mobile",
-      "Conversational schema auto-grouping with unread message badges, latest message preview, and HTML5 emoji picker integration"
+    technicalDetails: [
+      "Socket.IO v4.8 event relays for online presence, typing indicators, read receipts, and last-seen timestamps.",
+      "Password hashing with bcryptjs, 6-digit Nodemailer email OTPs, and HTTP-only JWT cookies.",
+      "Expo Router file-based navigation with Zustand and AsyncStorage caching on mobile.",
     ],
     liveUrl: "https://chatterbox-9aw1.onrender.com/",
     githubUrl: "https://github.com/Abhi552000/ChatApp",
     featured: true,
-    imageBg: "from-blue-950 via-cyan-900 to-teal-950"
-  }
+    badgeTone: "bg-teal-50 text-teal-800 border-teal-200",
+  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Core Languages & Fundamentals",
+    title: "Languages",
     iconName: "Code",
     skills: [
-      { name: "TypeScript" },
       { name: "JavaScript (ES6+)" },
-      { name: "HTML5 & CSS3" },
-      { name: "Node.js (ES Modules)" },
-    ]
+      { name: "TypeScript" },
+      { name: "HTML5" },
+      { name: "CSS3" },
+    ],
   },
   {
-    title: "Frameworks & State Management",
+    title: "Frontend",
     iconName: "Layers",
     skills: [
       { name: "ReactJS (18 & 19)" },
-      { name: "NextJS 14+ (App Router)" },
+      { name: "Next.js 14+ (App Router & SSR)" },
       { name: "Redux Toolkit" },
       { name: "Zustand" },
-      { name: "React Query (TanStack)" },
-      { name: "Tailwind CSS (3 & 4)" },
-      { name: "Material UI / Ant Design" }
-    ]
+      { name: "React Query" },
+      { name: "Tailwind CSS" },
+      { name: "Material UI" },
+      { name: "Ant Design" },
+      { name: "Highcharts" },
+      { name: "Responsive Design" },
+    ],
   },
   {
-    title: "Architecture & Monorepos",
+    title: "Backend & Data",
+    iconName: "Server",
+    skills: [
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "MongoDB & Mongoose" },
+      { name: "REST APIs" },
+      { name: "GraphQL" },
+      { name: "Socket.IO" },
+    ],
+  },
+  {
+    title: "Architecture & Tools",
     iconName: "Cpu",
     skills: [
       { name: "Micro-Frontends (Module Federation)" },
-      { name: "Nx Monorepo" },
-      { name: "Turborepo & pnpm Workspaces" },
-      { name: "Component-Driven Design Systems" },
-      { name: "Webpack 5 & Vite 6" },
-      { name: "Performance Optimization (LCP < 2s)" }
-    ]
+      { name: "Nx & Turborepo Monorepos" },
+      { name: "pnpm Workspaces" },
+      { name: "Component-Driven Design" },
+      { name: "Git & GitHub Actions (CI/CD)" },
+      { name: "SonarQube" },
+      { name: "Postman & JIRA" },
+      { name: "Stripe" },
+    ],
   },
-  {
-    title: "Backend, Real-Time & Databases",
-    iconName: "Server",
-    skills: [
-      { name: "Express.js REST APIs" },
-      { name: "MongoDB & Mongoose ODM" },
-      { name: "Socket.IO (WebSockets)" },
-      { name: "Leaflet.js & Geolocation API" },
-      { name: "Git & GitHub Actions CI/CD" },
-      { name: "Stripe & Payment Gateways" },
-      { name: "Datadog RUM & Monitoring" }
-    ]
-  }
-];
-
-export const MFE_MODULES_DEMO = [
-  { id: "shell", name: "Host Shell App", port: 3000, color: "border-cyan-500 bg-cyan-950/40", status: "Active Container" },
-  { id: "auth", name: "Remote Auth Module", port: 3001, color: "border-blue-500 bg-blue-950/40", status: "Federated Remote" },
-  { id: "dashboard", name: "Remote Analytics Engine", port: 3002, color: "border-purple-500 bg-purple-950/40", status: "Federated Remote" },
-  { id: "billing", name: "Remote Stripe Billing", port: 3003, color: "border-emerald-500 bg-emerald-950/40", status: "Federated Remote" },
-];
-
-export const MONOREPO_GRAPH_NODES = [
-  { id: "web-app", label: "apps/web-app", type: "app", desc: "Next.js 14 Main Customer Portal" },
-  { id: "admin-app", label: "apps/admin-dashboard", type: "app", desc: "React Administrative Control Center" },
-  { id: "ui-lib", label: "packages/ui", type: "pkg", desc: "Shared Tailwind Glass Component Library" },
-  { id: "hooks-lib", label: "packages/hooks", type: "pkg", desc: "Custom React Query & Socket Hooks" },
-  { id: "config-lib", label: "packages/config", type: "pkg", desc: "Shared ESLint, Prettier & TSConfigs" },
 ];

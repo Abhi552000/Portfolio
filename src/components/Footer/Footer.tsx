@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUp, Code2 } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export const Footer: React.FC = () => {
@@ -10,26 +10,23 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="py-12 px-4 sm:px-8 border-t border-slate-800/80 bg-slate-950/80 relative z-10 text-xs font-mono text-gray-400">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Left */}
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-white">© {new Date().getFullYear()} {PERSONAL_INFO.name}</span>
-          <span>• All rights reserved.</span>
+    <footer className="py-10 px-4 sm:px-8 border-t border-slate-300 bg-[#dfe7f0] text-xs text-slate-600">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span className="font-medium text-slate-900">{PERSONAL_INFO.name}</span>
+          <span> · {new Date().getFullYear()}</span>
         </div>
 
-        {/* Center */}
-        <div className="flex items-center gap-1.5 text-gray-400">
-          <Code2 className="w-4 h-4 text-cyan-400" />
-          <span>Architected with Next.js 14, TypeScript & Framer Motion</span>
+        <div className="font-mono text-slate-600">
+          Built with Next.js &amp; TypeScript
         </div>
 
-        {/* Right - Back to Top */}
         <button
+          type="button"
           onClick={scrollToTop}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-800 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f4f7fb] hover:bg-slate-200/70 text-slate-800 border border-slate-300 transition-colors cursor-pointer"
         >
-          <span>Top</span>
+          <span>Back to top</span>
           <ArrowUp className="w-3.5 h-3.5" />
         </button>
       </div>

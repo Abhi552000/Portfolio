@@ -15,29 +15,26 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#030712",
+  themeColor: "#e7edf4",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Abhishek Kumar Singh | Software Developer",
+  title: "Abhishek Kumar Singh — Software Developer",
   description:
-    "Portfolio of Abhishek Kumar Singh — 4+ Years Experience Software Developer specializing in ReactJS, NextJS 14+, Node.js, Express, Webpack 5 Module Federation, Nx & Turborepo Monorepos, and TypeScript.",
+    "Abhishek Kumar Singh is a software developer with 4+ years of experience working with React, Next.js, TypeScript, Node.js, micro-frontends, and monorepos.",
   keywords: [
     "Abhishek Kumar Singh",
     "Software Developer",
-    "Full-Stack Developer",
-    "Node.js",
     "ReactJS",
     "NextJS",
-    "Micro-Frontend",
+    "TypeScript",
+    "Node.js",
     "Module Federation",
-    "Monorepo",
     "Nx",
     "Turborepo",
-    "TypeScript",
-    "Kolkata Developer",
+    "Kolkata",
   ],
   authors: [{ name: "Abhishek Kumar Singh" }],
   icons: {
@@ -48,19 +45,19 @@ export const metadata: Metadata = {
     apple: "/favicon.svg",
   },
   openGraph: {
-    title: "Abhishek Kumar Singh | Software Developer",
+    title: "Abhishek Kumar Singh — Software Developer",
     description:
-      "4+ Years Experience engineering scalable ReactJS, NextJS, Node.js, Micro-Frontend, and Monorepo web systems.",
+      "Software developer with 4+ years of experience building web applications with React, Next.js, TypeScript, and Node.js.",
     url: "https://abhisheksingh.dev",
-    siteName: "Abhishek Kumar Singh Portfolio",
+    siteName: "Abhishek Kumar Singh",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhishek Kumar Singh | Software Developer",
+    title: "Abhishek Kumar Singh — Software Developer",
     description:
-      "4+ Years Experience engineering scalable ReactJS, NextJS, Node.js, Micro-Frontend, and Monorepo web systems.",
+      "Software developer with 4+ years of experience building web applications with React, Next.js, TypeScript, and Node.js.",
   },
 };
 
@@ -74,7 +71,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-gray-100 selection:bg-cyan-500 selection:text-slate-950">
+      <body className="min-h-full flex flex-col bg-[#e7edf4] text-slate-900 selection:bg-teal-100 selection:text-teal-900">
         {children}
       </body>
     </html>

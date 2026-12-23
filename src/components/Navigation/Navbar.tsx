@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import { FileText, Menu, X } from "lucide-react";
 
 interface NavbarProps {
-  onOpenAI?: () => void;
   onOpenResume: () => void;
 }
 
@@ -23,7 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
 
       const sectionIds = ["hero", "experience", "architecture", "projects", "skills", "contact"];
       const scrollPosition = window.scrollY + 180;
@@ -48,10 +47,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "unset";
-    return () => { document.body.style.overflow = "unset"; };
+    return () => {
+      document.body.style.overflow = "unset";
+    };
   }, [mobileMenuOpen]);
 
-  // Handle initial page load if URL already has a hash (e.g. /#projects)
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.hash) {
       const targetId = window.location.hash.replace("#", "");
@@ -67,7 +67,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             behavior: "smooth",
           });
           setActiveSection(targetId);
-          // Clear hash so browser doesn't re-anchor when user scrolls later
           window.history.replaceState(null, "", window.location.pathname);
         }, 150);
       }
@@ -100,7 +99,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
         top: Math.max(0, offsetPosition),
         behavior: "smooth",
       });
-      // Clear hash so browser scroll restoration never snaps back when scrolling
       if (typeof window !== "undefined" && window.location.hash) {
         window.history.replaceState(null, "", window.location.pathname);
       }
@@ -109,41 +107,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3">
-      <nav
-        className={`max-w-7xl mx-auto rounded-2xl border py-2.5 px-4 sm:px-6 transition-[background-color,border-color,box-shadow] duration-300 ${
-          scrolled
-            ? "bg-slate-950/90 backdrop-blur-xl shadow-2xl shadow-cyan-950/40 border-cyan-500/30"
-            : "bg-slate-950/40 backdrop-blur-md shadow-none border-cyan-500/15"
-        } flex items-center justify-between gap-4 w-full overflow-hidden`}
-      >
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+        scrolled
+          ? "bg-[#e7edf4]/92 backdrop-blur-md border-b border-slate-300/90"
+          : "bg-[#dce5f0]/75 backdrop-blur-sm border-b border-transparent"
+      }`}
+    >
+      <nav className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <a
           href="#hero"
           onClick={(e) => scrollToSection(e, "#hero")}
-          className="group flex items-center gap-3 text-white tracking-wider shrink-0"
+          className="flex items-center gap-2.5 text-slate-900 shrink-0 group"
         >
-          <div className="relative px-2.5 h-9 sm:h-10 rounded-xl bg-gradient-to-b from-slate-900/90 to-slate-950/95 border border-cyan-500/30 group-hover:border-cyan-400/70 flex items-center justify-center font-mono text-xs sm:text-sm shadow-md shadow-cyan-950/50 group-hover:shadow-[0_0_16px_rgba(56,189,248,0.35)] group-hover:scale-105 transition-all duration-300">
-            {/* Ambient inner glow */}
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-cyan-500/10 via-transparent to-fuchsia-500/15 pointer-events-none" />
-
-            {/* Code Brackets & Initials aligning with project dual gradient */}
-            <span className="text-cyan-400 font-bold">&lt;</span>
-            <span className="text-white font-black tracking-tight mx-0.5 group-hover:text-cyan-200 transition-colors">AS</span>
-            <span className="text-fuchsia-400 font-bold">/&gt;</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-xs sm:text-sm tracking-wide text-gray-100 group-hover:text-cyan-400 transition-colors whitespace-nowrap">
-              ABHISHEK KUMAR SINGH
-            </span>
-            <span className="text-[10px] text-cyan-400 font-mono tracking-wider uppercase font-semibold">
-              Software Developer
-            </span>
-          </div>
+          <span className="w-8 h-8 rounded-lg bg-[#1e3a5f] text-[#f4f7fb] flex items-center justify-center font-mono text-xs font-bold tracking-tight group-hover:bg-[#0f766e] transition-colors">
+            AS
+          </span>
+          <span className="font-semibold text-sm tracking-tight text-slate-900">
+            Abhishek Singh
+          </span>
         </a>
 
         {/* Desktop Nav Links */}
-        <div className="hidden xl:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md">
+        <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
             const id = link.href.substring(1);
             const isActive = activeSection === id;
@@ -152,10 +139,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
                   isActive
-                    ? "text-slate-950 font-bold bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-md shadow-cyan-500/25"
-                    : "text-gray-400 hover:text-white hover:bg-slate-800/60"
+                    ? "text-[#0f766e] bg-[#f4f7fb] border border-slate-300/80 font-medium shadow-2xs"
+                    : "text-slate-700 hover:text-slate-900 hover:bg-[#f4f7fb]/60"
                 }`}
               >
                 {link.name}
@@ -164,21 +151,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           })}
         </div>
 
-        {/* Desktop Actions */}
-        <div className="hidden xl:flex items-center gap-2.5 shrink-0">
-          {/* Ask AI button temporarily commented out:
-          <button
-            onClick={onOpenAI}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 hover:text-cyan-300 border border-cyan-500/40 text-xs font-mono transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20 active:scale-95 cursor-pointer"
-            title="Ask Abhishek AI Assistant"
-          >
-            <Bot className="w-3.5 h-3.5" />
-            <span>Ask AI</span>
-          </button>
-          */}
+        {/* Desktop Resume Button */}
+        <div className="hidden md:flex items-center shrink-0">
           <button
             onClick={onOpenResume}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shimmer-effect"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-[#f4f7fb] font-medium text-xs sm:text-sm transition-colors cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Resume</span>
@@ -188,19 +165,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="xl:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-gray-300 hover:text-white transition-colors shrink-0"
+          className="md:hidden p-2 rounded-lg border border-slate-300 bg-[#f4f7fb] text-slate-700 hover:text-slate-900 transition-colors shrink-0"
           aria-label="Toggle navigation menu"
         >
-          {mobileMenuOpen ? <X className="w-5 h-5 text-cyan-400" /> : <Menu className="w-5 h-5" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
 
-      {/* Mobile Drawer — CSS transition instead of framer-motion AnimatePresence */}
+      {/* Mobile Drawer */}
       <div
-        className={`xl:hidden max-w-7xl mx-auto mt-2 p-5 rounded-2xl glass-panel bg-slate-950/95 backdrop-blur-2xl border border-cyan-500/30 shadow-2xl flex flex-col gap-3 z-50 transition-all duration-200 origin-top ${
+        className={`md:hidden mx-4 mt-1 mb-3 p-4 rounded-xl bg-[#f4f7fb] border border-slate-300 shadow-lg flex flex-col gap-1 transition-all duration-200 origin-top ${
           mobileMenuOpen
             ? "opacity-100 scale-y-100 pointer-events-auto"
-            : "opacity-0 scale-y-0 pointer-events-none h-0 p-0 mt-0 border-0 overflow-hidden"
+            : "opacity-0 scale-y-0 pointer-events-none h-0 p-0 m-0 border-0 overflow-hidden"
         }`}
       >
         {navLinks.map((link) => {
@@ -211,29 +188,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               key={link.name}
               href={link.href}
               onClick={(e) => scrollToSection(e, link.href)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 isActive
-                  ? "bg-cyan-950 text-cyan-300 border border-cyan-500/40 font-bold"
-                  : "text-gray-300 hover:text-cyan-400 hover:bg-slate-900"
+                  ? "bg-teal-50 text-[#0f766e] font-medium border border-teal-200"
+                  : "text-slate-700 hover:bg-slate-200/60"
               }`}
             >
               {link.name}
             </a>
           );
         })}
-        <div className="pt-3 border-t border-slate-800/80 flex flex-col gap-2">
-          {/* Ask AI button temporarily commented out:
+        <div className="pt-2 mt-1 border-t border-slate-300">
           <button
-            onClick={() => { setMobileMenuOpen(false); onOpenAI?.(); }}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-cyan-400 border border-cyan-500/30 text-xs font-mono"
-          >
-            <Bot className="w-4 h-4" />
-            <span>Ask Abhishek AI Assistant</span>
-          </button>
-          */}
-          <button
-            onClick={() => { setMobileMenuOpen(false); onOpenResume(); }}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 shimmer-effect"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenResume();
+            }}
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1e3a5f] text-[#f4f7fb] font-medium text-sm"
           >
             <FileText className="w-4 h-4" />
             <span>View / Download Resume</span>
